@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(175%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(205%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#7b6314">
+<meta name="description" content="AURA | Modern Fine Dining | deployed with HTMLaunch">
+<link rel="canonical" href="https://kurdish83322-maker.github.io/aura-modern-fine-dining-3/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AURA | Modern Fine Dining">
+<meta property="og:title" content="AURA | Modern Fine Dining">
+<meta property="og:description" content="AURA | Modern Fine Dining | deployed with HTMLaunch">
+<meta property="og:url" content="https://kurdish83322-maker.github.io/aura-modern-fine-dining-3/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkurdish83322-maker.github.io%2Faura-modern-fine-dining-3%2F?w=1200&h=630">
+<meta property="og:image:alt" content="AURA | Modern Fine Dining">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AURA | Modern Fine Dining">
+<meta name="twitter:description" content="AURA | Modern Fine Dining | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkurdish83322-maker.github.io%2Faura-modern-fine-dining-3%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="AURA | Modern Fine Dining">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Modern Fine Dining</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Three.js for 3D WebGL Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        stone: {
+                            850: '#1c1917',
+                            925: '#12100e',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c5a059',
+                            600: '#a6823e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #12100e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #44403c;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c5a059;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Game-Like 3D Floating & Shimmer Animations */
+        @keyframes float3d {
+            0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+            50% { transform: translateY(-10px) rotateX(2deg) rotateY(-2deg); }
+        }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(197, 160, 89, 0.25); }
+            50% { box-shadow: 0 28px 55px rgba(197, 160, 89, 0.25), 0 0 18px rgba(212, 175, 55, 0.45); }
+        }
+        .float-game {
+            animation: float3d 5s ease-in-out infinite, pulseGlow 4s ease-in-out infinite;
+        }
+        .float-game-delayed {
+            animation: float3d 5.5s ease-in-out infinite 1.2s, pulseGlow 4s ease-in-out infinite 1s;
+        }
+        /* 3D Card Tilt & Perspective Styles */
+        .perspective-container {
+            perspective: 1200px;
+        }
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+            will-change: transform;
+        }
+        .tilt-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(197, 160, 89, 0.28);
+        }
+        .tilt-inner {
+            transform: translateZ(28px);
+        }
+        /* 3D Buttons with tactile depth, press physics & game shimmer */
+        .btn-3d {
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 6px 0 #8a6a2f, 0 12px 24px rgba(197, 160, 89, 0.25);
+        }
+        .btn-3d::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: translateX(-120%) skewX(-20deg);
+            pointer-events: none;
+        }
+        .btn-3d:hover::after {
+            animation: shimmerSweep 0.75s ease forwards;
+        }
+        .btn-3d:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 10px 0 #8a6a2f, 0 20px 36px rgba(197, 160, 89, 0.42);
+        }
+        .btn-3d:active {
+            transform: translateY(4px) scale(0.97);
+            box-shadow: 0 2px 0 #8a6a2f, 0 4px 10px rgba(197, 160, 89, 0.2);
+        }
+        .btn-3d-dark {
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease, border-color 0.2s ease, color 0.2s ease;
+            box-shadow: 0 6px 0 #1c1917, 0 12px 24px rgba(0, 0, 0, 0.45);
+        }
+        .btn-3d-dark::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.35), transparent);
+            transform: translateX(-120%) skewX(-20deg);
+            pointer-events: none;
+        }
+        .btn-3d-dark:hover::after {
+            animation: shimmerSweep 0.75s ease forwards;
+        }
+        .btn-3d-dark:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 10px 0 #292524, 0 20px 34px rgba(197, 160, 89, 0.28);
+        }
+        .btn-3d-dark:active {
+            transform: translateY(4px) scale(0.97);
+            box-shadow: 0 2px 0 #1c1917, 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        /* 3D Photo Frames with Perspective Tilt */
+        .photo-3d-wrap {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+        .photo-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(197, 160, 89, 0.2);
+            will-change: transform;
+        }
+        .photo-3d:hover {
+            box-shadow: 0 30px 60px rgba(197, 160, 89, 0.22), 0 0 0 1px rgba(212, 175, 55, 0.55);
+        }
+        #hero-3d-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        /* Interactive 3D Paper Menu Styles */
+        .paper-menu-viewport {
+            perspective: 1600px;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            cursor: grab;
+        }
+        .paper-menu-viewport:active {
+            cursor: grabbing;
+        }
+        .paper-a4-card {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            transform-style: preserve-3d;
+            transform-origin: center center;
+            will-change: transform;
+        }
+        .paper-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .paper-front {
+            position: relative;
+            background: linear-gradient(145deg, #f9f5ec 0%, #efe6d5 50%, #e7dcc6 100%);
+            color: #1c1917;
+            box-shadow:
+                0 30px 60px -15px rgba(0, 0, 0, 0.75),
+                0 0 0 1px rgba(197, 160, 89, 0.55),
+                inset 0 0 60px rgba(166, 130, 62, 0.14);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .paper-front::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(166, 130, 62, 0.45);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        .paper-front::after {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border: 1px dashed rgba(166, 130, 62, 0.28);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+        .paper-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, #1c1917 0%, #12100e 60%, #1e1913 100%);
+            color: #f5f0e6;
+            box-shadow:
+                0 30px 60px -15px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(212, 175, 55, 0.5),
+                inset 0 0 80px rgba(197, 160, 89, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .paper-back::before {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        .paper-price-leader {
+            flex: 1;
+            border-bottom: 1px dotted rgba(120, 100, 65, 0.45);
+            margin: 0 8px 4px;
+            min-width: 16px;
+        }
+    </style>
+    <style>
+        .dish { background: linear-gradient(160deg, #2a2522, #171412); border: 1px solid rgba(197,160,89,.25); box-shadow: 0 18px 35px rgba(0,0,0,.45); }
+        .dish-plate { width: 128px; height: 128px; margin: -40px auto 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle at 35% 28%, #fff 0%, #f1ebdd 45%, #b9ae98 100%);
+            box-shadow: 0 18px 24px rgba(0,0,0,.55), inset 0 0 0 10px rgba(255,255,255,.55), inset 0 6px 16px 10px rgba(0,0,0,.12); }
+        .dish-plate span { font-size: 66px; line-height: 1; filter: drop-shadow(0 10px 6px rgba(0,0,0,.4)); }
+        .dish-plate img { width: 108px; height: 108px; border-radius: 50%; object-fit: cover; }
+    </style>
+    <style>
+        /* 3D buttons */
+        button, .btn-3d, .btn-3d-dark {
+            box-shadow: 0 5px 0 rgba(0,0,0,.55), 0 10px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.3);
+            transition: translate .18s, rotate .18s, box-shadow .18s, filter .18s; }
+        button:active, .btn-3d:active, .btn-3d-dark:active {
+            translate: 0 4px; rotate: x 0deg;
+            box-shadow: 0 1px 0 rgba(0,0,0,.55), 0 3px 6px rgba(0,0,0,.35), inset 0 2px 6px rgba(0,0,0,.35); }
+        @media (hover: hover) {
+            button:hover, .btn-3d:hover, .btn-3d-dark:hover { translate: 0 -3px; rotate: x 14deg; filter: brightness(1.12); }
+        }
+        .btn-3d, .btn-3d-dark, #menu-tabs button { position: relative; overflow: hidden; }
+        .btn-3d::after, .btn-3d-dark::after, #menu-tabs button::after {
+            content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; pointer-events: none;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+            animation: shine 3.5s ease-in-out infinite; }
+        #menu-tabs { padding-top: 6px; padding-bottom: 18px; }
+        @keyframes shine { 0%, 65% { left: -60%; } 100% { left: 130%; } }
+        @media (prefers-reduced-motion: reduce) {
+            button, .btn-3d, .btn-3d-dark { transition: none; }
+            button::after, .btn-3d::after, .btn-3d-dark::after { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-stone-925 text-stone-100 font-sans antialiased selection:bg-gold-500 selection:text-stone-950 overflow-x-hidden pb-24">
+
+    <!-- App Top Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-stone-925/85 backdrop-blur-xl border-b border-stone-800/80 py-3.5 px-4">
+        <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+            <!-- Brand Logo & Language Selector -->
+            <div class="flex items-center space-x-2">
+                <span class="font-serif text-lg font-bold tracking-[0.18em] text-white">AURA</span>
+                <label for="lang-select" class="sr-only">Language</label>
+                <span id="visit-wait" title="Visitor count appears once the site is online" class="text-xs text-gold-400 border border-gold-500/35 rounded-full px-2 py-1 whitespace-nowrap">👁 --</span>
+<img id="visit-count" alt="Visit counter" class="hidden h-5 w-auto shrink min-w-0 mx-1">
+<select id="lang-select" onchange="setLanguage(this.value)"
+                        class="bg-stone-900 border border-gold-500/35 text-gold-400 text-xs rounded-full px-2.5 py-1.5 outline-none focus:border-gold-400 cursor-pointer">
+                    <option value="en" selected>EN</option>
+                    <option value="ku">کوردی (KU)</option>
+                    <option value="ar">العربية (AR)</option>
+                    <option value="fr">FR</option>
+                    <option value="es">ES</option>
+                    <option value="it">IT</option>
+                    <option value="de">DE</option>
+                </select>
+            </div>
+            <!-- Quick Actions -->
+            <div class="flex items-center space-x-2">
+                <button onclick="openQrModal()" class="btn-3d-dark px-3 py-1.5 text-xs font-medium text-gold-400 bg-stone-900 border border-gold-500/30 rounded-full flex items-center gap-1.5">
+                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="scanQr" class="hidden sm:inline">Scan QR</span>
+                </button>
+                <span class="text-[11px] uppercase tracking-widest text-gold-400 bg-gold-500/10 border border-gold-500/25 px-3 py-1 rounded-full hidden sm:inline">Liverpool</span>
+                <button onclick="openModal()" data-i18n="book" class="btn-3d px-4 py-1.5 text-xs font-medium text-stone-950 bg-gold-500 hover:bg-gold-400 rounded-full">
+                    Book
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- APP VIEW 1: HOME -->
+    <main id="view-home" class="app-view">
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/1c1917/c5a059?text=AURA+Fine+Dining'"
+                 alt="AURA restaurant interior" 
+                 class="w-full h-full object-cover object-center scale-105 opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-925 via-stone-925/60 to-stone-925/30"></div>
+        </div>
+        <!-- Interactive 3D Three.js Canvas -->
+        <canvas id="hero-3d-canvas"></canvas>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center fade-in">
+            <p data-i18n="heroLocation" class="text-gold-400 text-xs sm:text-sm uppercase tracking-[0.35em] mb-4 font-medium">Liverpool • Georgian Quarter</p>
+            <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-white mb-6">
+                AURA
+            </h1>
+            <p data-i18n="heroSubtitle" class="text-stone-300 text-base sm:text-lg max-w-xl mx-auto mb-10 font-light leading-relaxed">
+                Contemporary fine dining crafted with seasonal British produce, open-fire cooking, and an intimate atmosphere.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="switchView('menu')" data-i18n="exploreMenu" class="btn-3d px-8 py-3.5 text-sm font-semibold text-stone-950 bg-gold-500 hover:bg-gold-400 rounded-full w-full sm:w-auto">
+                    Explore Menu
+                </button>
+                <button onclick="openQrModal()" class="btn-3d-dark px-8 py-3.5 text-sm font-medium text-gold-400 bg-stone-900 border border-gold-500/40 hover:border-gold-400 rounded-full w-full sm:w-auto flex items-center justify-center gap-2">
+                    <i data-lucide="qr-code" class="w-4 h-4"></i>
+                    <span data-i18n="scanQrMenu">Scan QR Menu</span>
+                </button>
+                <button onclick="openModal()" data-i18n="reserveTable" class="btn-3d-dark px-8 py-3.5 text-sm font-medium text-white bg-stone-900 border border-stone-700 hover:border-gold-400 rounded-full w-full sm:w-auto">
+                    Reserve a Table
+                </button>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- APP VIEW 2: MENU -->
+    <main id="view-menu" class="app-view hidden pt-20 min-h-screen">
+    <section id="menu" class="max-w-2xl mx-auto px-4 py-8">
+        <h2 data-i18n="menuTitle" class="font-serif text-4xl text-white font-semibold text-center">The Menu</h2>
+        <p data-i18n="menuCardSub" class="text-stone-400 text-sm text-center mt-2 mb-5">Seasonal Tasting &amp; À La Carte Menu</p>
+        <div id="menu-tabs" class="flex gap-2 overflow-x-auto pb-3 mb-4"></div>
+        <div id="paper-menu-content" class="space-y-8"></div>
+        <p data-i18n="vatNote" class="mt-8 text-center text-xs text-stone-500">Prices inclusive of VAT • 12.5% discretionary service on tables of 6+</p>
+        <p class="mt-1 text-center text-xs text-stone-500">V Vegetarian • VE Vegan • GF Gluten Free</p>
+    </section>
+    </main>
+
+    <!-- APP VIEW 3: EXPERIENCE / INFO -->
+    <main id="view-experience" class="app-view hidden pt-20 min-h-screen">
+    <section id="floor-map" dir="ltr" class="py-6 px-4 max-w-lg mx-auto text-center">
+        <style>
+            #floor-map .area { cursor:pointer; }
+            #floor-map .area > rect:first-child { fill:#1c1917; stroke:#57534e; }
+            #floor-map text { fill:#e7e5e4; font-size:12px; text-anchor:middle; pointer-events:none; }
+            #floor-map .area:focus-visible > rect:first-child { stroke:#fff; stroke-width:3; }
+            #floor-map .area[aria-pressed="true"] > rect:first-child { fill:#c5a059; stroke:#d4af37; }
+            #floor-map .area[aria-pressed="true"] text { fill:#12100e; font-weight:600; }
+            #floor-map .wall { fill:none; stroke:#e7e5e4; stroke-width:5; }
+            #floor-map .area > rect:first-child { rx:0; stroke:#e7e5e4; stroke-width:3; }
+            #floor-map .f { fill:#292524; stroke:#a8a29e; stroke-width:1; }
+            #floor-map .l { fill:none; stroke:#a8a29e; stroke-width:1; }
+            #floor-map .gap { stroke:#1c1917; stroke-width:6; }
+            #floor-map .area[aria-pressed="true"] .f { fill:#f5e9c8; stroke:#12100e; }
+            #floor-map .area text { paint-order:stroke; stroke:#1c1917; stroke-width:4px; }
+            #floor-map .area[aria-pressed="true"] text { stroke:#c5a059; }
+        </style>
+        <h2 class="font-serif text-3xl text-white font-semibold mb-1">Restaurant map</h2>
+        <p class="text-stone-400 text-sm mb-4">Tap an area to learn about it.</p>
+        <svg viewBox="0 0 360 460" class="w-full h-auto">
+<path class="wall" d="M5 5H355V405H255V450H105V405H5Z"/>
+<g class="area" role="button" tabindex="0" aria-pressed="false" data-name="Open-fire kitchen" data-info="Watch our chefs cook over open flame."><rect x="10" y="10" width="200" height="90" rx="8"/><rect class="f" x="18" y="18" width="184" height="18" rx="2"/><circle class="f" cx="40" cy="27" r="5"/><circle class="f" cx="60" cy="27" r="5"/><circle class="f" cx="80" cy="27" r="5"/><rect class="f" x="50" y="68" width="120" height="18" rx="2"/><text x="110.0" y="57">Open-fire kitchen</text></g>
+<g class="area" role="button" tabindex="0" aria-pressed="false" data-name="Chef’s table" data-info="Seven courses prepared in front of you, with chef commentary."><rect x="220" y="10" width="130" height="90" rx="8"/><rect class="f" x="250" y="40" width="70" height="20" rx="2"/><circle class="f" cx="262" cy="30" r="6"/><circle class="f" cx="262" cy="70" r="6"/><circle class="f" cx="285" cy="30" r="6"/><circle class="f" cx="285" cy="70" r="6"/><circle class="f" cx="308" cy="30" r="6"/><circle class="f" cx="308" cy="70" r="6"/><text x="285.0" y="91">Chef’s table</text></g>
+<g class="area" role="button" tabindex="0" aria-pressed="false" data-name="Dining room" data-info="Our main room for intimate, seasonal dining."><rect x="10" y="110" width="230" height="190" rx="8"/><rect class="f" x="32" y="140" width="10" height="10" rx="3"/><rect class="f" x="68" y="140" width="10" height="10" rx="3"/><rect class="f" x="50" y="122" width="10" height="10" rx="3"/><rect class="f" x="50" y="158" width="10" height="10" rx="3"/><circle class="f" cx="55" cy="145" r="11"/><rect class="f" x="32" y="240" width="10" height="10" rx="3"/><rect class="f" x="68" y="240" width="10" height="10" rx="3"/><rect class="f" x="50" y="222" width="10" height="10" rx="3"/><rect class="f" x="50" y="258" width="10" height="10" rx="3"/><circle class="f" cx="55" cy="245" r="11"/><rect class="f" x="102" y="140" width="10" height="10" rx="3"/><rect class="f" x="138" y="140" width="10" height="10" rx="3"/><rect class="f" x="120" y="122" width="10" height="10" rx="3"/><rect class="f" x="120" y="158" width="10" height="10" rx="3"/><circle class="f" cx="125" cy="145" r="11"/><rect class="f" x="102" y="240" width="10" height="10" rx="3"/><rect class="f" x="138" y="240" width="10" height="10" rx="3"/><rect class="f" x="120" y="222" width="10" height="10" rx="3"/><rect class="f" x="120" y="258" width="10" height="10" rx="3"/><circle class="f" cx="125" cy="245" r="11"/><rect class="f" x="172" y="140" width="10" height="10" rx="3"/><rect class="f" x="208" y="140" width="10" height="10" rx="3"/><rect class="f" x="190" y="122" width="10" height="10" rx="3"/><rect class="f" x="190" y="158" width="10" height="10" rx="3"/><circle class="f" cx="195" cy="145" r="11"/><rect class="f" x="172" y="240" width="10" height="10" rx="3"/><rect class="f" x="208" y="240" width="10" height="10" rx="3"/><rect class="f" x="190" y="222" width="10" height="10" rx="3"/><rect class="f" x="190" y="258" width="10" height="10" rx="3"/><circle class="f" cx="195" cy="245" r="11"/><text x="125.0" y="198">Dining room</text></g>
+<g class="area" role="button" tabindex="0" aria-pressed="false" data-name="Private dining" data-info="Sound-insulated room for up to 20 guests."><rect x="250" y="110" width="100" height="190" rx="8"/><rect class="f" x="283" y="140" width="34" height="130" rx="8"/><rect class="f" x="268" y="148" width="11" height="11" rx="3"/><rect class="f" x="268" y="174" width="11" height="11" rx="3"/><rect class="f" x="268" y="200" width="11" height="11" rx="3"/><rect class="f" x="268" y="226" width="11" height="11" rx="3"/><rect class="f" x="268" y="250" width="11" height="11" rx="3"/><rect class="f" x="321" y="148" width="11" height="11" rx="3"/><rect class="f" x="321" y="174" width="11" height="11" rx="3"/><rect class="f" x="321" y="200" width="11" height="11" rx="3"/><rect class="f" x="321" y="226" width="11" height="11" rx="3"/><rect class="f" x="321" y="250" width="11" height="11" rx="3"/><text x="300.0" y="124">Private dining</text></g>
+<g class="area" role="button" tabindex="0" aria-pressed="false" data-name="Bar" data-info="Cocktails and wine before or after dinner."><rect x="10" y="310" width="140" height="90" rx="8"/><rect class="f" x="18" y="345" width="110" height="16" rx="2"/><circle class="f" cx="35" cy="333" r="6"/><circle class="f" cx="60" cy="333" r="6"/><circle class="f" cx="85" cy="333" r="6"/><circle class="f" cx="110" cy="333" r="6"/><text x="80.0" y="388">Bar</text></g>
+<g class="area" role="button" tabindex="0" aria-pressed="false" data-name="Wine cellar" data-info="Temperature-controlled cellar with old-world and biodynamic wines."><rect x="160" y="310" width="90" height="90" rx="8"/><rect class="f" x="166" y="316" width="16" height="14" rx="2"/><rect class="f" x="166" y="378" width="16" height="14" rx="2"/><rect class="f" x="186" y="316" width="16" height="14" rx="2"/><rect class="f" x="186" y="378" width="16" height="14" rx="2"/><rect class="f" x="206" y="316" width="16" height="14" rx="2"/><rect class="f" x="206" y="378" width="16" height="14" rx="2"/><rect class="f" x="226" y="316" width="16" height="14" rx="2"/><rect class="f" x="226" y="378" width="16" height="14" rx="2"/><text x="205.0" y="358">Wine cellar</text></g>
+<g class="area" role="button" tabindex="0" aria-pressed="false" data-name="Toilets" data-info="Ask any member of the team for directions or assistance."><rect x="260" y="310" width="90" height="90" rx="8"/><path class="l" d="M305 310V400"/><circle class="f" cx="283" cy="385" r="8"/><circle class="f" cx="328" cy="385" r="8"/><text x="305.0" y="350">Toilets</text></g>
+<g class="area" role="button" tabindex="0" aria-pressed="false" data-name="Entrance" data-info="42 Rodney Street, Liverpool L1 9AA."><rect x="110" y="410" width="140" height="40" rx="8"/><rect class="f" x="120" y="416" width="40" height="10" rx="2"/><text x="180.0" y="442">Entrance</text></g>
+<g aria-hidden="true"><path class="gap" d="M90 105H130"/><path class="l" d="M90 100V60A40 40 0 0 1 130 100"/><path class="gap" d="M245 190V230"/><path class="l" d="M250 190H290A40 40 0 0 1 250 230"/><path class="gap" d="M60 305H100"/><path class="l" d="M60 310V350A40 40 0 0 0 100 310"/><path class="gap" d="M190 305H220"/><path class="l" d="M190 310V340A30 30 0 0 0 220 310"/><path class="gap" d="M268 305H296"/><path class="l" d="M268 310V338A28 28 0 0 0 296 310"/><path class="gap" d="M160 450H200"/><path class="l" d="M160 450V410A40 40 0 0 1 200 450"/></g>
+        </svg>
+        <p id="map-info" aria-live="polite" class="text-sm text-stone-300 mt-3 min-h-[3rem]"></p>
+        <a href="https://www.google.com/maps/search/?api=1&query=42+Rodney+Street+Liverpool" target="_blank" rel="noopener" class="inline-block text-sm text-gold-400 underline">Get directions</a>
+        <script>
+            document.querySelectorAll('#floor-map .area').forEach(area => {
+                const pick = () => {
+                    document.querySelectorAll('#floor-map .area').forEach(a => a.setAttribute('aria-pressed', a === area));
+                    document.getElementById('map-info').textContent = area.dataset.name + ': ' + area.dataset.info;
+                };
+                area.addEventListener('click', pick);
+                area.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+            });
+        </script>
+    </section>
+
+
+    <!-- Interactive 3D Dining Table & Chairs Cartoon Animation Section -->
+    <section id="dining-3d-section" class="py-6 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+            <p data-i18n="diningTag" class="text-gold-400 text-[11px] uppercase tracking-[0.28em] mb-1.5 font-medium">Interactive 3D • Drag to Rotate</p>
+            <h2 data-i18n="diningTitle" class="font-serif text-3xl sm:text-4xl text-white font-semibold mb-2">Your Table Awaits</h2>
+            <p data-i18n="diningSub" class="text-stone-400 text-xs sm:text-sm font-light">Watch our cartoon guest walk up and take a seat at the 3D AURA table.</p>
+        </div>
+
+        <div class="relative w-full h-[360px] sm:h-[440px] rounded-3xl overflow-hidden border border-gold-500/30 bg-stone-950 shadow-2xl">
+            <canvas id="dining-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+                <button onclick="replaySitAnimation()" class="btn-3d px-4 py-2 text-xs font-semibold text-stone-950 bg-gold-500 hover:bg-gold-400 rounded-full flex items-center gap-1.5">
+                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="replaySit">Replay Sit-Down</span>
+                </button>
+                <button onclick="toggleStandSit()" id="stand-sit-btn" data-i18n="standUp" class="btn-3d-dark px-4 py-2 text-xs font-medium text-gold-400 bg-stone-900 border border-gold-500/40 rounded-full">
+                    Stand Up
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ambiance & Experience Banner -->
+    <section id="experience" class="py-8 bg-stone-925">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <p class="text-gold-400 text-xs uppercase tracking-[0.25em] mb-2 font-medium">Beyond Dining</p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-semibold mb-4">The Experience</h2>
+                <p class="text-stone-400 font-light">Curated moments designed to elevate every evening at AURA.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 perspective-container">
+                <div class="tilt-card bg-stone-900 border border-stone-800 p-8 rounded-2xl hover:border-gold-500/40 transition-colors">
+                    <div class="tilt-inner">
+                        <div class="w-12 h-12 rounded-full bg-gold-500/10 flex items-center justify-center text-gold-400 mb-6">
+                            <i data-lucide="wine" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-white mb-3">Sommelier Pairings</h3>
+                        <p class="text-stone-400 text-sm leading-relaxed font-light">
+                            Explore our temperature-controlled cellar featuring rare old-world vintages and emerging biodynamic producers.
+                        </p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="tilt-card bg-stone-900 border border-stone-800 p-8 rounded-2xl hover:border-gold-500/40 transition-colors">
+                    <div class="tilt-inner">
+                        <div class="w-12 h-12 rounded-full bg-gold-500/10 flex items-center justify-center text-gold-400 mb-6">
+                            <i data-lucide="utensils" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-white mb-3">Chef’s Tasting Table</h3>
+                        <p class="text-stone-400 text-sm leading-relaxed font-light">
+                            An intimate seven-course progression prepared directly in front of you, complete with chef commentary.
+                        </p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="tilt-card bg-stone-900 border border-stone-800 p-8 rounded-2xl hover:border-gold-500/40 transition-colors">
+                    <div class="tilt-inner">
+                        <div class="w-12 h-12 rounded-full bg-gold-500/10 flex items-center justify-center text-gold-400 mb-6">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-white mb-3">Private Dining</h3>
+                        <p class="text-stone-400 text-sm leading-relaxed font-light">
+                            Host unforgettable celebrations or corporate dinners in our sound-insulated private room for up to 20 guests.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact Card -->
+    <section id="contact" class="px-4 sm:px-6 lg:px-8 pb-16 max-w-7xl mx-auto">
+        <div class="bg-stone-900 border border-stone-800 rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <h4 class="text-white text-sm font-semibold uppercase tracking-widest mb-4">Opening Hours</h4>
+                <ul class="space-y-2.5 text-sm text-stone-400 font-light">
+                    <li class="flex justify-between"><span>Tue – Thu</span> <span class="text-stone-200">5:00 PM – 10:30 PM</span></li>
+                    <li class="flex justify-between"><span>Fri – Sat</span> <span class="text-stone-200">12:00 PM – 11:30 PM</span></li>
+                    <li class="flex justify-between"><span>Sunday</span> <span class="text-stone-200">12:00 PM – 8:00 PM</span></li>
+                    <li class="flex justify-between"><span>Monday</span> <span class="text-stone-500">Closed</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white text-sm font-semibold uppercase tracking-widest mb-4">Contact & Location</h4>
+                <ul class="space-y-3 text-sm text-stone-400 font-light">
+                    <li class="flex items-start space-x-3">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-gold-400 mt-0.5 shrink-0"></i>
+                        <span>42 Rodney Street, Georgian Quarter,<br>Liverpool L1 9AA, UK</span>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <i data-lucide="phone" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                        <span>+44 (0) 151 496 0421</span>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <i data-lucide="mail" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                        <span>reservations@aura-dining.co.uk</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Fixed App Bottom Navigation Bar -->
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-stone-900/90 backdrop-blur-xl border border-stone-700/80 rounded-3xl shadow-2xl px-3 py-2 flex items-center justify-around">
+        <button onclick="switchView('home')" data-nav="home" class="app-nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-gold-400 transition-all">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span data-i18n="navHome" class="text-[10px] font-medium">Home</span>
+        </button>
+        <button onclick="switchView('menu')" data-nav="menu" class="app-nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-stone-400 hover:text-white transition-all">
+            <i data-lucide="utensils" class="w-5 h-5"></i>
+            <span data-i18n="navMenu" class="text-[10px] font-medium">Menu</span>
+        </button>
+        <button onclick="openModal()" class="btn-3d -mt-6 w-14 h-14 rounded-full bg-gold-500 text-stone-950 flex items-center justify-center shadow-lg">
+            <i data-lucide="calendar-plus" class="w-6 h-6"></i>
+        </button>
+        <button onclick="switchView('experience')" data-nav="experience" class="app-nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-stone-400 hover:text-white transition-all">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span data-i18n="navInfo" class="text-[10px] font-medium">Info</span>
+        </button>
+    </nav>
+
+    <!-- QR Code Scanner Modal -->
+    <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="bg-stone-900 border border-stone-700 rounded-3xl w-full max-w-sm p-6 relative shadow-2xl text-center">
+            <button onclick="closeQrModal()" class="absolute top-4 right-4 text-stone-400 hover:text-white transition-colors" aria-label="Close QR scanner">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <p class="text-gold-400 text-[10px] uppercase tracking-[0.25em] mb-1">Table Access</p>
+            <h3 class="font-serif text-2xl text-white font-semibold mb-4">Scan Menu QR</h3>
+
+            <!-- Camera Viewfinder -->
+            <div class="relative w-full aspect-square max-w-[260px] mx-auto rounded-2xl overflow-hidden bg-stone-950 border-2 border-gold-500/40 mb-4 flex items-center justify-center">
+                <video id="qr-video" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
+                <div id="qr-fallback" class="p-4 flex flex-col items-center gap-2 text-stone-400">
+                    <i data-lucide="camera" class="w-10 h-10 text-gold-400/70"></i>
+                    <p class="text-xs font-light">Camera ready — point at your table QR code or tap below to open the 3D menu directly.</p>
+                </div>
+                <!-- Corner Frame Guides -->
+                <div class="pointer-events-none absolute inset-4 border border-gold-400/30 rounded-xl">
+                    <span class="absolute -top-0.5 -left-0.5 w-6 h-6 border-t-2 border-l-2 border-gold-400 rounded-tl-lg"></span>
+                    <span class="absolute -top-0.5 -right-0.5 w-6 h-6 border-t-2 border-r-2 border-gold-400 rounded-tr-lg"></span>
+                    <span class="absolute -bottom-0.5 -left-0.5 w-6 h-6 border-b-2 border-l-2 border-gold-400 rounded-bl-lg"></span>
+                    <span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 border-b-2 border-r-2 border-gold-400 rounded-br-lg"></span>
+                </div>
+                <!-- Animated Laser Scan Line -->
+                <div class="pointer-events-none absolute left-4 right-4 h-0.5 bg-gold-400 shadow-[0_0_12px_#d4af37] animate-pulse top-1/2"></div>
+            </div>
+
+            <p id="qr-status" class="text-xs text-stone-400 mb-4">Point your camera at the AURA table QR code.</p>
+
+            <button onclick="openMenuFromQr()" class="btn-3d w-full py-3 text-sm font-semibold text-stone-950 bg-gold-500 hover:bg-gold-400 rounded-full">
+                Open Menu Now
+            </button>
+        </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div id="reservation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-stone-900 border border-stone-700 rounded-3xl w-full max-w-md p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-stone-400 hover:text-white transition-colors" aria-label="Close modal">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <p class="text-gold-400 text-[10px] uppercase tracking-[0.25em] mb-1">Reservations</p>
+            <h3 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-6">Book a Table</h3>
+            <form id="reservation-form" class="space-y-4">
+                <div>
+                    <label for="res-name" class="block text-xs uppercase tracking-wider text-stone-400 mb-1.5">Full Name</label>
+                    <input id="res-name" type="text" required placeholder="Alex Morgan"
+                           class="w-full bg-stone-950 border border-stone-700 focus:border-gold-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-colors">
+                </div>
+                <div>
+                    <label for="res-contact" class="block text-xs uppercase tracking-wider text-stone-400 mb-1.5">Phone or Email</label>
+                    <input id="res-contact" type="text" required autocomplete="tel" class="w-full bg-stone-950 border border-stone-700 focus:border-gold-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-colors">
+                    <p class="text-xs text-stone-500 mt-1">Your table is confirmed only when we reply.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="res-date" class="block text-xs uppercase tracking-wider text-stone-400 mb-1.5">Date</label>
+                        <input id="res-date" type="date" required
+                               class="w-full bg-stone-950 border border-stone-700 focus:border-gold-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label for="res-time" class="block text-xs uppercase tracking-wider text-stone-400 mb-1.5">Time</label>
+                        <select id="res-time" required
+                                class="w-full bg-stone-950 border border-stone-700 focus:border-gold-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-colors">
+                            <option value="18:00">6:00 PM</option>
+                            <option value="19:00" selected>7:00 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                            <option value="21:00">9:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="res-guests" class="block text-xs uppercase tracking-wider text-stone-400 mb-1.5">Guests</label>
+                    <select id="res-guests" required
+                            class="w-full bg-stone-950 border border-stone-700 focus:border-gold-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-colors">
+                        <option value="2">2 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="6">6 Guests</option>
+                        <option value="8">8+ Guests (Private)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-3d w-full mt-2 py-3 text-sm font-semibold text-stone-950 bg-gold-500 hover:bg-gold-400 rounded-full">
+                    Confirm Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 bg-stone-900 border border-gold-500/50 text-white px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm">
+        <i data-lucide="check-circle" class="w-4 h-4 text-gold-400 shrink-0"></i>
+        <span id="toast-message">Reservation requested!</span>
+    </div>
+
+    <!-- Food Loading Overlay -->
+    <div id="food-loader" class="fixed inset-0 z-[100] hidden flex-col items-center justify-center bg-stone-950/92 backdrop-blur-md transition-opacity duration-300">
+        <style>
+            .cloche { position: relative; width: 150px; height: 120px; margin-bottom: 20px; }
+            .cloche #food-loader-icon { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 44px; }
+            .cloche-lid { position: absolute; left: 15px; bottom: 14px; width: 120px; height: 64px; border-radius: 120px 120px 0 0;
+                background: linear-gradient(120deg, #78716c, #fafaf9 35%, #a8a29e 60%, #57534e); animation: lift .65s ease-in-out infinite; }
+            .cloche-lid::before { content: ''; position: absolute; top: -11px; left: 51px; width: 18px; height: 14px; border-radius: 50%; background: #d4af37; }
+            .cloche-plate { position: absolute; bottom: 6px; left: 0; width: 150px; height: 8px; border-radius: 8px; background: #c5a059; }
+            .load-bar { width: 160px; height: 4px; margin-top: 14px; border-radius: 4px; overflow: hidden; background: #292524; }
+            .load-bar span { display: block; height: 100%; width: 40%; background: #d4af37; animation: slide .65s linear infinite; }
+            @keyframes lift { 50% { transform: translateY(-48px) rotate(-10deg); } }
+            @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+            @media (prefers-reduced-motion: reduce) { .cloche-lid { animation: none; transform: translateY(-48px); } .load-bar span { animation: none; width: 100%; } }
+        </style>
+        <div class="cloche" aria-hidden="true">
+            <div id="food-loader-icon">🍽️</div>
+            <div class="cloche-lid"></div>
+            <div class="cloche-plate"></div>
+        </div>
+        <p class="font-serif text-xl text-white tracking-wider mb-1">Preparing...</p>
+        <p id="food-loader-text" class="text-xs uppercase tracking-[0.25em] text-gold-400">Serving AURA Experience</p>
+        <div class="load-bar" aria-hidden="true"><span></span></div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+
+        // Multi-Language Translations (including Kurdish Sorani RTL)
+        const i18n = {
+            en: {
+                dir: 'ltr',
+                scanQr: 'Scan QR',
+                book: 'Book',
+                heroLocation: 'Liverpool • Georgian Quarter',
+                heroSubtitle: 'Contemporary fine dining crafted with seasonal British produce, open-fire cooking, and an intimate atmosphere.',
+                exploreMenu: 'Explore Menu',
+                scanQrMenu: 'Scan QR Menu',
+                reserveTable: 'Reserve a Table',
+                menuHintTop: 'Drag 360° • Pinch to Zoom',
+                menuTitle: 'The Menu',
+                menuHintSub: 'Touch and drag to spin our A4 menu card 360°, or pinch to zoom in on prices.',
+                zoomOut: 'Zoom Out',
+                zoomIn: 'Zoom In',
+                flip180: 'Flip 180°',
+                reset: 'Reset',
+                menuCardSub: 'Seasonal Tasting & À La Carte Menu',
+                vatNote: 'Prices inclusive of VAT • 12.5% discretionary service on tables of 6+',
+                diningTag: 'Interactive 3D • Drag to Rotate',
+                diningTitle: 'Your Table Awaits',
+                diningSub: 'Watch our cartoon guest walk up and take a seat at the 3D AURA table.',
+                replaySit: 'Replay Sit-Down',
+                standUp: 'Stand Up', sitDown: 'Sit Down',
+                navHome: 'Home',
+                navMenu: 'Menu',
+                navInfo: 'Info',
+                categories: { starters: 'Starters', mains: 'Main Courses', desserts: 'Desserts', drinks: 'Cocktails & Wine' },
+                saladName: 'Warm Heritage Garden Salad',
+                saladDesc: 'Crisp baby gem & rocket leaves, roasted cherry tomatoes, avocado, toasted pine nuts & lemon-truffle vinaigrette.'
+            },
+            ku: {
+                dir: 'rtl',
+                scanQr: 'سکان QR',
+                book: 'حجزکردن',
+                heroLocation: 'لیڤەرپوول • گەڕەکی جۆرجیان',
+                heroSubtitle: 'خواردنی هاوچەرخی نایاب بە بەرهەمە وەرزییەکانی بەریتانیا، لێنان لەسەر ئاگری کراوە و کەشێکی ئارام.',
+                exploreMenu: 'مێنیو ببینە',
+                scanQrMenu: 'سکانکردنی QR مێنیو',
+                reserveTable: 'مێزێک حجز بکە',
+                menuHintTop: '٣٦٠° بسووڕێنە • بۆ گەورەکردن پەنجە بگرە',
+                menuTitle: 'مێنیو',
+                menuHintSub: 'بە دەست مێنیوی A4 ٣٦٠° بسووڕێنە یان بۆ بینینی نرخەکان نزیک بکەرەوە.',
+                zoomOut: 'بچووککردنەوە',
+                zoomIn: 'گەورەکردنەوە',
+                flip180: 'هەڵگێڕانەوە ١٨٠°',
+                reset: 'ڕیسێت',
+                menuCardSub: 'مێنیوی وەرزی و تامکردنی ئاورا',
+                vatNote: 'نرخەکان باجیان لەسەرە • ١٢.٥٪ خزمەتگوزاری بۆ مێزی ٦ کەس و زیاتر',
+                diningTag: '٣D کارلێکەر • بۆ سووڕانەوە ڕابکێشە',
+                diningTitle: 'مێزەکەت چاوەڕوانە',
+                diningSub: 'سەیری میوانە کارتۆنییەکە بکە کە دێت و لەسەر مێزی 3D ئاورا دادەنیشێت.',
+                replaySit: 'دووبارە دانیشتن',
+                standUp: 'هەستانەوە', sitDown: 'دانیشتن',
+                navHome: 'سەرەکی',
+                navMenu: 'مێنیو',
+                navInfo: 'زانیاری',
+                categories: { starters: 'پێشخواردن', mains: 'خواردنی سەرەکی', desserts: 'شیرینی', drinks: 'خواردنەوە و شەراب' },
+                saladName: 'زەڵاتەی باخچەی گەرم',
+                saladDesc: 'گەڵای ناسک و جەرجیر، تەماتەی برژاو، ئەڤۆگادۆ، سنەوبەری برژاو و سۆسی لیمۆ و تروفڵ.'
+            },
+            ar: {
+                dir: 'rtl',
+                scanQr: 'مسح QR',
+                book: 'احجز',
+                heroLocation: 'ليفربول • الحي الجورجي',
+                heroSubtitle: 'تجربة طعام راقية معاصرة بمكونات موسمية وطهي على اللهب المكشوف.',
+                exploreMenu: 'استكشف القائمة',
+                scanQrMenu: 'مسح QR للقائمة',
+                reserveTable: 'احجز طاولة',
+                menuHintTop: 'اسحب ٣٦٠° • قرّب للتكبير',
+                menuTitle: 'القائمة',
+                menuHintSub: 'اسحب لتدوير قائمة A4 بزاوية ٣٦٠° أو قرّب لرؤية الأسعار.',
+                zoomOut: 'تصغير',
+                zoomIn: 'تكبير',
+                flip180: 'اقلب ١٨٠°',
+                reset: 'إعادة ضبط',
+                menuCardSub: 'قائمة التذوق الموسمية',
+                vatNote: 'الأسعار شاملة الضريبة • خدمة ١٢.٥٪ للطاولات من ٦ ضيوف فأكثر',
+                diningTag: 'تفاعلي 3D • اسحب للتدوير',
+                diningTitle: 'طاولتك بانتظارك',
+                diningSub: 'شاهد الضيف الكرتوني وهو يمشي ويجلس على طاولة AURA ثلاثية الأبعاد.',
+                replaySit: 'إعادة الجلوس',
+                standUp: 'وقوف', sitDown: 'جلوس',
+                navHome: 'الرئيسية',
+                navMenu: 'القائمة',
+                navInfo: 'معلومات',
+                categories: { starters: 'المقبلات', mains: 'الأطباق الرئيسية', desserts: 'الحلويات', drinks: 'المشروبات' },
+                saladName: 'سلطة الحديقة الدافئة',
+                saladDesc: 'أوراق خس وجرجير طازجة، طماطم كرزية مشوية، أفوكادو، صنوبر محمص وصلصة الليمون والكمأة.'
+            },
+            fr: {
+                dir: 'ltr',
+                scanQr: 'Scanner QR',
+                book: 'Réserver',
+                heroLocation: 'Liverpool • Quartier Géorgien',
+                heroSubtitle: 'Haute cuisine contemporaine, produits de saison et cuisson au feu de bois.',
+                exploreMenu: 'Menu',
+                scanQrMenu: 'Scanner le Menu QR',
+                reserveTable: 'Réserver une Table',
+                menuHintTop: 'Rotation 360° • Pincer pour Zoomer',
+                menuTitle: 'La Carte',
+                menuHintSub: 'Faites pivoter le menu A4 à 360° ou zoomez sur les prix.',
+                zoomOut: 'Dézoomer',
+                zoomIn: 'Zoomer',
+                flip180: 'Retourner 180°',
+                reset: 'Réinitialiser',
+                menuCardSub: 'Carte de Saison & Dégustation',
+                vatNote: 'Prix TTC • Service 12,5% conseillé dès 6 convives',
+                diningTag: '3D Interactif • Glisser pour Tourner',
+                diningTitle: 'Votre Table Vous Attend',
+                diningSub: 'Regardez notre invité s’asseoir à la table 3D AURA.',
+                replaySit: 'Rejouer',
+                standUp: 'Se Lever', sitDown: 'S’asseoir',
+                navHome: 'Accueil',
+                navMenu: 'Carte',
+                navInfo: 'Infos',
+                categories: { starters: 'Entrées', mains: 'Plats', desserts: 'Desserts', drinks: 'Cocktails & Vins' },
+                saladName: 'Salade Tiède du Jardin',
+                saladDesc: 'Jeunes pousses, tomates cerises rôties, avocat, pignons grillés et vinaigrette truffe-citron.'
+            },
+            es: {
+                dir: 'ltr',
+                scanQr: 'Escanear QR',
+                book: 'Reservar',
+                heroLocation: 'Liverpool • Barrio Georgiano',
+                heroSubtitle: 'Alta cocina contemporánea con productos de temporada y brasa abierta.',
+                exploreMenu: 'Ver Menú',
+                scanQrMenu: 'Escanear QR Menú',
+                reserveTable: 'Reservar Mesa',
+                menuHintTop: 'Gira 360° • Pellizca para Zoom',
+                menuTitle: 'La Carta',
+                menuHintSub: 'Arrastra para girar el menú A4 360° o haz zoom en los precios.',
+                zoomOut: 'Alejar',
+                zoomIn: 'Acercar',
+                flip180: 'Girar 180°',
+                reset: 'Reiniciar',
+                menuCardSub: 'Carta de Temporada',
+                vatNote: 'IVA incluido • 12,5% servicio sugerido desde 6 personas',
+                diningTag: '3D Interactivo • Arrastra para Girar',
+                diningTitle: 'Tu Mesa Te Espera',
+                diningSub: 'Mira a nuestro invitado sentarse en la mesa 3D de AURA.',
+                replaySit: 'Repetir',
+                standUp: 'Ponerse de Pie', sitDown: 'Sentarse',
+                navHome: 'Inicio',
+                navMenu: 'Carta',
+                navInfo: 'Info',
+                categories: { starters: 'Entrantes', mains: 'Principales', desserts: 'Postres', drinks: 'Cócteles y Vinos' },
+                saladName: 'Ensalada Tibia de Huerta',
+                saladDesc: 'Brotes tiernos, tomates cherry asados, aguacate, piñones tostados y vinagreta de trufa.'
+            },
+            it: {
+                dir: 'ltr',
+                scanQr: 'Scansiona QR',
+                book: 'Prenota',
+                heroLocation: 'Liverpool • Quartiere Georgiano',
+                heroSubtitle: 'Alta cucina contemporanea con ingredienti di stagione e fuoco vivo.',
+                exploreMenu: 'Menu',
+                scanQrMenu: 'Scansiona QR Menu',
+                reserveTable: 'Prenota un Tavolo',
+                menuHintTop: 'Ruota 360° • Pizzica per Zoom',
+                menuTitle: 'Il Menu',
+                menuHintSub: 'Trascina per ruotare il menu A4 a 360° o ingrandisci i prezzi.',
+                zoomOut: 'Riduci',
+                zoomIn: 'Ingrandisci',
+                flip180: 'Gira 180°',
+                reset: 'Ripristina',
+                menuCardSub: 'Menu Stagionale',
+                vatNote: 'IVA inclusa • Servizio 12,5% per tavoli da 6+',
+                diningTag: '3D Interattivo • Trascina per Ruotare',
+                diningTitle: 'Il Tuo Tavolo Ti Aspetta',
+                diningSub: 'Guarda il nostro ospite accomodarsi al tavolo 3D AURA.',
+                replaySit: 'Ripeti',
+                standUp: 'Alzati', sitDown: 'Siediti',
+                navHome: 'Home',
+                navMenu: 'Menu',
+                navInfo: 'Info',
+                categories: { starters: 'Antipasti', mains: 'Secondi', desserts: 'Dolci', drinks: 'Cocktail e Vini' },
+                saladName: 'Insalata Tiepida dell’Orto',
+                saladDesc: 'Foglie tenere, pomodorini arrostiti, avocado, pinoli tostati e vinaigrette al tartufo.'
+            },
+            de: {
+                dir: 'ltr',
+                scanQr: 'QR Scannen',
+                book: 'Buchen',
+                heroLocation: 'Liverpool • Georgian Quarter',
+                heroSubtitle: 'Moderne Spitzengastronomie mit saisonalen Zutaten und offenem Feuer.',
+                exploreMenu: 'Speisekarte',
+                scanQrMenu: 'QR-Menü Scannen',
+                reserveTable: 'Tisch Reservieren',
+                menuHintTop: '360° Drehen • Zoomen per Touch',
+                menuTitle: 'Die Speisekarte',
+                menuHintSub: 'Drehe die A4-Karte um 360° oder zoome auf die Preise.',
+                zoomOut: 'Verkleinern',
+                zoomIn: 'Vergrößern',
+                flip180: '180° Wenden',
+                reset: 'Zurücksetzen',
+                menuCardSub: 'Saisonale Karte',
+                vatNote: 'Inkl. MwSt. • 12,5% Service ab 6 Gästen',
+                diningTag: '3D Interaktiv • Ziehen zum Drehen',
+                diningTitle: 'Dein Tisch Wartet',
+                diningSub: 'Sieh zu, wie unser Gast am 3D-Tisch von AURA Platz nimmt.',
+                replaySit: 'Wiederholen',
+                standUp: 'Aufstehen', sitDown: 'Hinsetzen',
+                navHome: 'Start',
+                navMenu: 'Menü',
+                navInfo: 'Info',
+                categories: { starters: 'Vorspeisen', mains: 'Hauptgerichte', desserts: 'Desserts', drinks: 'Cocktails & Wein' },
+                saladName: 'Warmer Gartensalat',
+                saladDesc: 'Zarte Blätter, geröstete Kirschtomaten, Avocado, Pinienkerne & Trüffel-Vinaigrette.'
+            }
+        };
+
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = i18n[lang] ? lang : 'en';
+            const dict = i18n[currentLang];
+            document.documentElement.dir = dict.dir;
+            document.documentElement.lang = currentLang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            renderPaperMenu();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // Food Loading Helper: Shows animated food loader before running an action
+        const foodEmojis = ['🥗', '🥩', '🍝', '🍰', '🍷', '🍽️'];
+        let foodLoaderTimer = null;
+        let foodEmojiInterval = null;
+
+        function showFoodLoader(label, callback, delay = 650) {
+            const loader = document.getElementById('food-loader');
+            const icon = document.getElementById('food-loader-icon');
+            const text = document.getElementById('food-loader-text');
+            if (!loader) {
+                if (typeof callback === 'function') callback();
+                return;
+            }
+
+            if (text && label) text.textContent = label;
+            loader.classList.remove('hidden');
+            loader.classList.add('flex');
+
+            let idx = 0;
+            if (icon) icon.textContent = foodEmojis[0];
+            if (foodEmojiInterval) clearInterval(foodEmojiInterval);
+            foodEmojiInterval = setInterval(() => {
+                idx = (idx + 1) % foodEmojis.length;
+                if (icon) icon.textContent = foodEmojis[idx];
+            }, 140);
+
+            if (foodLoaderTimer) clearTimeout(foodLoaderTimer);
+            foodLoaderTimer = setTimeout(() => {
+                clearInterval(foodEmojiInterval);
+                loader.classList.add('hidden');
+                loader.classList.remove('flex');
+                if (typeof callback === 'function') callback();
+            }, Math.max(delay, 2000));
+        }
+
+        // Complete Menu Data
+        const menuData = {
+            starters: [
+                { name: 'Warm Heritage Garden Salad', price: '£12', tag: 'VE • GF', desc: 'Crisp baby gem & rocket leaves, roasted cherry tomatoes, avocado, toasted pine nuts & lemon-truffle vinaigrette.' },
+                { name: 'Hand-Dived Orkney Scallops', price: '£18', tag: 'GF', desc: 'Caramelised cauliflower purée, crispy pancetta, brown butter & caper emulsion.' },
+                { name: 'Wild Mushroom Velouté', price: '£13', tag: 'V', desc: 'Foraged woodland mushrooms, truffle oil, roasted hazelnuts & warm sourdough.' },
+                { name: 'Beef Tartare', price: '£16', tag: 'GF', desc: 'Dry-aged Hereford fillet, cured egg yolk, cornichons, shallots & rye crisp.' },
+                { name: 'Heirloom Tomato Burrata', price: '£14', tag: 'V', desc: 'Creamy Puglia burrata, basil oil, aged balsamic pearls & charred ciabatta.' }
+            ],
+            mains: [
+                { name: '28-Day Aged Ribeye Steak', price: '£38', tag: 'GF', desc: 'Triple-cooked chips, roasted bone marrow, watercress & peppercorn jus.' },
+                { name: 'Pan-Seared Cornish Turbot', price: '£34', tag: 'GF', desc: 'Samphire, crushed Jersey Royals, champagne beurre blanc & caviar.' },
+                { name: 'Saffron & Truffle Risotto', price: '£24', tag: 'VE', desc: 'Carnaroli rice, roasted squash, crispy sage & aged vegan parmesan.' },
+                { name: 'Herb-Crusted Lamb Rack', price: '£32', tag: 'GF', desc: 'Dauphinoise potatoes, minted pea purée, charred baby carrots & red wine jus.' }
+            ],
+            desserts: [
+                { name: 'Dark Chocolate Fondant', price: '£12', tag: 'V', desc: 'Molten 70% Valrhona centre, salted caramel core & Madagascar vanilla gelato.' },
+                { name: 'Lemon Yuzu Tart', price: '£11', tag: 'V', desc: 'Torched Swiss meringue, pistachio crumb & raspberry sorbet.' },
+                { name: 'British Artisan Cheese Board', price: '£16', tag: 'V', desc: 'Four seasonal cheeses, quince paste, honeycomb & oatcakes.' }
+            ],
+            drinks: [
+                { name: 'AURA Gold Old Fashioned', price: '£14', tag: '', desc: 'Small-batch bourbon, smoked maple syrup, orange bitters & gold leaf.' },
+                { name: 'Botanical Garden Spritz', price: '£12', tag: '', desc: 'Liverpool gin, elderflower liqueur, cucumber, prosecco & fresh mint.' },
+                { name: 'Chablis Premier Cru (Glass)', price: '£15', tag: 'GF', desc: 'Crisp mineral notes with green apple, citrus blossom & subtle oak.' },
+                { name: 'Barolo Reserve (Glass)', price: '£18', tag: 'GF', desc: 'Full-bodied Nebbiolo with ripe cherry, rose petal & warm spice.' }
+            ]
+        };
+
+        // App View Switching (Home, Menu, Info)
+        function switchView(viewName, skipLoader = false) {
+            const doSwitch = () => {
+                const views = document.querySelectorAll('.app-view');
+                views.forEach(view => view.classList.add('hidden'));
+
+                const target = document.getElementById(`view-${viewName}`);
+                if (target) {
+                    target.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+
+                const navButtons = document.querySelectorAll('.app-nav-btn');
+                navButtons.forEach(btn => {
+                    if (btn.dataset.nav === viewName) {
+                        btn.classList.add('text-gold-400');
+                        btn.classList.remove('text-stone-400');
+                    } else {
+                        btn.classList.remove('text-gold-400');
+                        btn.classList.add('text-stone-400');
+                    }
+                });
+            };
+
+            if (skipLoader) {
+                doSwitch();
+                return;
+            }
+            const labels = {
+                home: 'Opening Home...',
+                menu: 'Serving Menu...',
+                experience: 'Setting Your 3D Table...'
+            };
+            showFoodLoader(labels[viewName] || 'Preparing...', doSwitch);
+        }
+
+        // Render Full 3D Paper Menu with All Categories & Prices
+        const paperMenuContent = document.getElementById('paper-menu-content');
+        const categoryTitles = {
+            starters: 'Starters',
+            mains: 'Main Courses',
+            desserts: 'Desserts',
+            drinks: 'Cocktails & Wine'
+        };
+
+        let menuFilter = 'all';
+        const allLabels = { en: 'All', ku: 'هەموو', ar: 'الكل', fr: 'Tout', es: 'Todo', it: 'Tutto', de: 'Alle' };
+
+        // Picture for each dish, in menu order. Add img: 'photo.jpg' to a dish to use a real photo.
+        const dishIcons = {
+            starters: ['🥗', '🦪', '🍲', '🥩', '🍅'],
+            mains: ['🥩', '🐟', '🍚', '🍖'],
+            desserts: ['🍫', '🍋', '🧀'],
+            drinks: ['🥃', '🍹', '🥂', '🍷']
+        };
+
+        function renderPaperMenu() {
+            if (!paperMenuContent) return;
+            const dict = i18n[currentLang] || i18n.en;
+            const title = key => dict.categories[key] || categoryTitles[key];
+            const tabs = document.getElementById('menu-tabs');
+            tabs.innerHTML = ['all', ...Object.keys(menuData)].map(key => `
+                <button data-cat="${key}" aria-pressed="${key === menuFilter}" class="shrink-0 px-4 py-2 rounded-full text-sm border ${key === menuFilter ? 'bg-gold-500 border-gold-500 text-stone-950 font-semibold' : 'border-stone-700 text-stone-300'}">${key === 'all' ? allLabels[currentLang] : title(key)}</button>`).join('');
+            tabs.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+                menuFilter = btn.dataset.cat;
+                renderPaperMenu();
+            }));
+            paperMenuContent.innerHTML = Object.entries(menuData)
+                .filter(([key]) => menuFilter === 'all' || key === menuFilter)
+                .map(([key, items]) => `
+                <div>
+                    <h3 class="font-serif text-xl text-gold-400 mb-3">${title(key)}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-14 pt-10">
+                        ${items.map((item, idx) => {
+                            const salad = key === 'starters' && idx === 0;
+                            return `
+                            <article class="dish text-center rounded-3xl p-5 pt-0">
+                                <div class="dish-plate" aria-hidden="true">${item.img ? `<img src="${item.img}" alt="">` : `<span>${dishIcons[key][idx] || '🍽️'}</span>`}</div>
+                                <div>
+                                    <h4 class="font-serif text-lg text-white mt-4">${salad ? dict.saladName : item.name}</h4>
+                                    <span class="inline-block mt-2 px-4 py-1 rounded-full bg-gold-500 text-stone-950 font-semibold">${item.price}</span>
+                                </div>
+                                <p class="text-sm text-stone-400 font-light mt-1">${salad ? dict.saladDesc : item.desc}</p>
+                                ${item.tag ? `<p class="text-[11px] text-emerald-400 mt-2">${item.tag}</p>` : ''}
+                            </article>`;
+                        }).join('')}
+                    </div>
+                </div>`).join('');
+        }
+        renderPaperMenu();
+
+        // Modal Controls
+        const modal = document.getElementById('reservation-modal');
+        function openModal() {
+            showFoodLoader('Opening Reservations...', () => {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }, 500);
+        }
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // QR Code Scanner Modal Controls
+        const qrModal = document.getElementById('qr-modal');
+        const qrVideo = document.getElementById('qr-video');
+        const qrFallback = document.getElementById('qr-fallback');
+        const qrStatus = document.getElementById('qr-status');
+        let qrStream = null;
+
+        async function openQrModal() {
+            showFoodLoader('Preparing QR Scanner...', async () => {
+                qrModal.classList.remove('hidden');
+                qrModal.classList.add('flex');
+                qrStatus.textContent = 'Starting camera...';
+
+                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                    try {
+                        qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                        qrVideo.srcObject = qrStream;
+                        qrVideo.classList.remove('hidden');
+                        qrFallback.classList.add('hidden');
+                        qrStatus.textContent = 'Point your camera at the AURA table QR code.';
+                    } catch (err) {
+                        qrVideo.classList.add('hidden');
+                        qrFallback.classList.remove('hidden');
+                        qrStatus.textContent = 'Camera access unavailable. Tap below to open the menu.';
+                    }
+                } else {
+                    qrStatus.textContent = 'Camera not supported in this browser. Tap below to open the menu.';
+                }
+            }, 450);
+        }
+
+        function stopQrCamera() {
+            if (qrStream) {
+                qrStream.getTracks().forEach(track => track.stop());
+                qrStream = null;
+            }
+            qrVideo.srcObject = null;
+        }
+
+        function closeQrModal() {
+            stopQrCamera();
+            qrModal.classList.add('hidden');
+            qrModal.classList.remove('flex');
+        }
+
+        // Toast Notification Helper
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            if (!toast || !toastMessage) return;
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        function openMenuFromQr() {
+            closeQrModal();
+            showFoodLoader('Loading Menu...', () => {
+                switchView('menu', true);
+                showToast('Welcome to AURA — Menu unlocked!');
+            }, 650);
+        }
+
+        qrModal.addEventListener('click', (e) => {
+            if (e.target === qrModal) closeQrModal();
+        });
+
+        // Reservation Form Submission
+        const today = new Date();
+        document.getElementById('res-date').min = new Date(today - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        const reservationForm = document.getElementById('reservation-form');
+        if (reservationForm) {
+            reservationForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('res-name')?.value.trim() || 'Guest';
+                const date = document.getElementById('res-date')?.value || '';
+                const time = document.getElementById('res-time')?.value || '';
+                const guests = document.getElementById('res-guests')?.value || '2';
+                const day = new Date(date + 'T12:00').getDay();
+                if (day === 1) { showToast('We are closed on Mondays. Please pick another date.'); return; }
+                if (day === 0 && time >= '20:00') { showToast('We close at 8 PM on Sundays. Please pick an earlier time.'); return; }
+                const BOOKING_EMAIL = 'kurdish83322@gmail.com'; // <-- put the email that receives bookings here
+                if (!BOOKING_EMAIL) { showToast('Online booking is not set up yet. Please contact us directly.'); return; }
+                const contact = document.getElementById('res-contact').value.trim();
+                const send = reservationForm.querySelector('[type="submit"]');
+                if (send) send.disabled = true;
+                // Also list the booking in a Google Sheet (paste the /exec address below)
+                const SHEET_URL = 'https://script.google.com/macros/s/AKfycby5zJvIiGAYHxNRDnxxEDh3Rb03XBJCnDvuKdxgimJiRkoX9CdStS7pkhFC3ftVMlOx4g/exec';
+                let sheetSent = Promise.resolve(false);
+                if (SHEET_URL) {
+                    sheetSent = fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true,
+                        body: JSON.stringify({ name, contact, date, time, guests }) }).then(() => true, () => false);
+                }
+                try {
+                    const reply = await fetch('https://formsubmit.co/ajax/' + BOOKING_EMAIL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                        body: JSON.stringify({ _subject: 'New AURA booking request', name, contact, date, time, guests })
+                    });
+                    const result = await reply.json();
+                    if (!reply.ok || String(result.success) !== 'true') throw new Error(result.message);
+                    closeModal();
+                    // Count the booking in Google Analytics (no personal details)
+                    if (window.gtag) gtag('event', 'booking_request', { guests: guests });
+                    showToast(`Request sent, ${name}. We will contact you to confirm.`);
+                    reservationForm.reset();
+                } catch {
+                    if (await sheetSent) {
+                        // Email failed, but the booking went to the Google Sheet
+                        if (window.gtag) gtag('event', 'booking_request', { guests: guests });
+                        closeModal();
+                        showToast(`Request sent, ${name}. We will contact you to confirm.`);
+                        reservationForm.reset();
+                    } else {
+                        showToast('Your request was not sent. Please try again or contact us directly.');
+                    }
+                } finally {
+                    if (send) send.disabled = false;
+                }
+            });
+        }
+
+        // 3D Cartoon Dining Table, Chairs & Animated Guest Sitting Down
+        let triggerSitDown = null;
+        let toggleGuestPosture = null;
+
+        function replaySitAnimation() {
+            if (triggerSitDown) triggerSitDown();
+        }
+        function toggleStandSit() {
+            if (toggleGuestPosture) toggleGuestPosture();
+        }
+
+        function initDining3D() {
+            const canvas = document.getElementById('dining-3d-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x161210);
+            scene.fog = new THREE.Fog(0x161210, 14, 30);
+
+            const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / canvas.clientHeight || 16 / 9, 0.1, 100);
+            camera.position.set(0, 3.6, 7.2);
+            camera.lookAt(0, 1.0, 0);
+
+            const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(canvas.clientWidth || 600, canvas.clientHeight || 400, false);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.1;
+
+            // Realistic cozy restaurant lighting
+            scene.add(new THREE.AmbientLight(0xffe8c2, 0.45));
+            const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.35);
+            keyLight.position.set(5, 9, 6);
+            keyLight.castShadow = true;
+            keyLight.shadow.mapSize.width = 1024;
+            keyLight.shadow.mapSize.height = 1024;
+            keyLight.shadow.camera.near = 1;
+            keyLight.shadow.camera.far = 22;
+            scene.add(keyLight);
+
+            const rimLight = new THREE.DirectionalLight(0xd4af37, 0.55);
+            rimLight.position.set(-5, 6, -5);
+            scene.add(rimLight);
+
+            const candleLight = new THREE.PointLight(0xffb84d, 2.1, 7.5, 1.8);
+            candleLight.position.set(0, 1.95, 0);
+            candleLight.castShadow = true;
+            scene.add(candleLight);
+
+            // Floor & plush dining rug
+            const floor = new THREE.Mesh(
+                new THREE.CircleGeometry(7, 48),
+                new THREE.MeshStandardMaterial({ color: 0x1e1815, roughness: 0.88, metalness: 0.05 })
+            );
+            floor.rotation.x = -Math.PI / 2;
+            floor.receiveShadow = true;
+            scene.add(floor);
+
+            const rug = new THREE.Mesh(
+                new THREE.CircleGeometry(3.2, 48),
+                new THREE.MeshStandardMaterial({ color: 0x3b2a22, roughness: 0.96 })
+            );
+            rug.rotation.x = -Math.PI / 2;
+            rug.position.y = 0.01;
+            rug.receiveShadow = true;
+            scene.add(rug);
+
+            // Restaurant background (stays still while the table turns)
+            const paint = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.9 });
+            const glow = (color) => new THREE.MeshBasicMaterial({ color });
+            const place = (geo, mat, x, y, z) => {
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.position.set(x, y, z);
+                scene.add(mesh);
+                return mesh;
+            };
+            const block = (w, h, d, mat, x, y, z) => place(new THREE.BoxGeometry(w, h, d), mat, x, y, z);
+
+            block(24, 7, 0.2, paint(0x3a2624), 0, 3.5, -6.2);   // wall
+            block(24, 1.1, 0.1, paint(0x3b2416), 0, 0.55, -6.05); // wood panelling
+            block(24, 0.06, 0.12, paint(0xc5a059), 0, 1.12, -6.02); // brass rail
+
+            // Arched windows onto the evening street
+            [-3.3, 3.3].forEach(x => {
+                block(1.5, 1.8, 0.05, glow(0x1d3354), x, 2.3, -6.08);
+                place(new THREE.CircleGeometry(0.75, 32, 0, Math.PI), glow(0x1d3354), x, 3.2, -6.05);
+                place(new THREE.TorusGeometry(0.77, 0.04, 8, 32, Math.PI), paint(0xc5a059), x, 3.2, -6.02);
+                [-0.77, 0, 0.77].forEach(dx => block(0.05, 1.8, 0.05, paint(0xc5a059), x + dx, 2.3, -6.02));
+                [1.4, 2.3, 3.2].forEach(y => block(1.58, 0.05, 0.05, paint(0xc5a059), x, y, -6.01));
+            });
+
+            // Bar shelves with bottles
+            const bottleColors = [0x2f6b3a, 0x8a4b12, 0x6b1d1d, 0xc9b27a];
+            [1.75, 2.55].forEach((y, row) => {
+                block(3.2, 0.08, 0.35, paint(0x5c3a21), 0, y, -5.95);
+                for (let i = 0; i < 11; i++) {
+                    const mat = paint(bottleColors[(i + row) % bottleColors.length]);
+                    place(new THREE.CylinderGeometry(0.08, 0.08, 0.38, 12), mat, -1.35 + i * 0.27, y + 0.23, -5.9);
+                    place(new THREE.CylinderGeometry(0.03, 0.03, 0.16, 8), mat, -1.35 + i * 0.27, y + 0.5, -5.9);
+                }
+            });
+
+            // Wall lamps and small candlelit tables
+            [-2, 2].forEach(x => place(new THREE.SphereGeometry(0.13, 16, 16), glow(0xffd58a), x, 2.8, -5.95));
+            [-3.6, 3.6].forEach(x => {
+                place(new THREE.CylinderGeometry(0.7, 0.7, 0.08, 32), paint(0xf2ece1), x, 1.05, -4.3);
+                place(new THREE.CylinderGeometry(0.07, 0.12, 1.05, 12), paint(0x3b2416), x, 0.52, -4.3);
+                place(new THREE.SphereGeometry(0.07, 10, 10), glow(0xffd166), x, 1.22, -4.3);
+                [-0.95, 0.95].forEach(dx => {
+                    block(0.5, 0.1, 0.5, paint(0x6b1d1d), x + dx, 0.65, -4.3);
+                    block(0.1, 0.8, 0.5, paint(0x3b2416), x + dx * 1.24, 1.05, -4.3);
+                    block(0.1, 0.65, 0.1, paint(0x3b2416), x + dx, 0.32, -4.3);
+                });
+            });
+
+            // Happy chef cooking behind the table
+            const chef = new THREE.Group();
+            chef.position.set(1.7, 0, -3.1);
+            chef.rotation.y = -0.25;
+            chef.scale.setScalar(1.15);
+            scene.add(chef);
+            const part = (geo, mat, x, y, z, parent = chef) => {
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.position.set(x, y, z);
+                mesh.castShadow = true;
+                parent.add(mesh);
+                return mesh;
+            };
+            const white = paint(0xf8f6f0), skin = paint(0xffcfa8), dark = paint(0x222222), red = paint(0xc0392b);
+            part(new THREE.CylinderGeometry(0.34, 0.42, 1.2, 20), white, 0, 1.2, 0);       // jacket
+            part(new THREE.TorusGeometry(0.2, 0.06, 8, 20), red, 0, 1.82, 0).rotation.x = Math.PI / 2; // neckerchief
+            const chefHead = new THREE.Group();
+            chefHead.position.y = 2.13;
+            chef.add(chefHead);
+            part(new THREE.SphereGeometry(0.31, 24, 24), skin, 0, 0, 0, chefHead);
+            part(new THREE.CylinderGeometry(0.24, 0.24, 0.3, 20), white, 0, 0.36, 0, chefHead);  // hat
+            part(new THREE.SphereGeometry(0.33, 20, 16), white, 0, 0.58, 0, chefHead).scale.y = 0.65;
+            [-0.11, 0.11].forEach(x => {
+                part(new THREE.TorusGeometry(0.05, 0.014, 8, 16, Math.PI), dark, x, 0.04, 0.3, chefHead); // smiling eyes
+                part(new THREE.SphereGeometry(0.05, 10, 10), paint(0xff8a80), x * 1.6, -0.07, 0.26, chefHead); // cheeks
+            });
+            part(new THREE.TorusGeometry(0.11, 0.022, 8, 20, Math.PI), red, 0, -0.08, 0.3, chefHead).rotation.z = Math.PI; // smile
+
+            // Counter in front of the chef
+            part(new THREE.BoxGeometry(1.7, 1.0, 0.55), paint(0x4a3020), 0, 0.5, 0.7);
+            part(new THREE.BoxGeometry(1.8, 0.08, 0.65), paint(0x9a9a9a), 0, 1.04, 0.7);
+
+            // Arms, pan and food
+            const arms = new THREE.Group();
+            arms.position.set(0, 1.6, 0);
+            chef.add(arms);
+            [-0.38, 0.38].forEach(x => {
+                part(new THREE.CylinderGeometry(0.09, 0.08, 0.65, 12), white, x, -0.12, 0.25, arms).rotation.x = -1.2;
+                part(new THREE.SphereGeometry(0.1, 12, 12), skin, x, -0.24, 0.55, arms);
+            });
+            part(new THREE.CylinderGeometry(0.3, 0.24, 0.09, 24), dark, 0.38, -0.24, 0.85, arms);
+            const bits = [0xff6b35, 0x4caf50, 0xffd23f, 0xe53935, 0x8bc34a].map(color =>
+                part(new THREE.SphereGeometry(0.055, 8, 8), paint(color), 0.38, 1.4, 0.85));
+
+            const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function animateChef(ms) {
+                if (!calm) requestAnimationFrame(animateChef);
+                const t = (ms || 0) / 1000;
+                const toss = Math.max(0, Math.sin(t * 4));
+                arms.rotation.x = -toss * 0.2;
+                chefHead.rotation.z = Math.sin(t * 2) * 0.12;
+                chef.position.y = Math.abs(Math.sin(t * 4)) * 0.04;
+                bits.forEach((bit, i) => {
+                    bit.position.y = 1.45 + toss * (0.45 + i * 0.09);
+                    bit.position.x = 0.38 + (i - 2) * 0.08 + Math.sin(t * 4 + i) * 0.04;
+                });
+            }
+            animateChef();
+
+            // Room group for drag-to-rotate
+            const roomGroup = new THREE.Group();
+            scene.add(roomGroup);
+
+            const woodMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.42, metalness: 0.08 });
+            const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.88, roughness: 0.22 });
+            const creamMat = new THREE.MeshStandardMaterial({ color: 0xf7f2e8, roughness: 0.25, metalness: 0.05 });
+            const clothMat = new THREE.MeshStandardMaterial({ color: 0xf2ece1, roughness: 0.85 });
+            const cushionMat = new THREE.MeshStandardMaterial({ color: 0x6b1d1d, roughness: 0.78 });
+            const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.32, roughness: 0.08, metalness: 0.1 });
+
+            // Round Dining Table with Draped Linen Tablecloth
+            const tableGroup = new THREE.Group();
+            const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.48, 0.12, 48), woodMat);
+            tableTop.position.y = 1.35;
+            tableTop.castShadow = true;
+            tableTop.receiveShadow = true;
+            tableGroup.add(tableTop);
+
+            const tableCloth = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.62, 0.32, 48, 1, true), clothMat);
+            tableCloth.position.y = 1.25;
+            tableCloth.castShadow = true;
+            tableGroup.add(tableCloth);
+
+            const tableRim = new THREE.Mesh(new THREE.TorusGeometry(1.49, 0.032, 16, 64), goldMat);
+            tableRim.rotation.x = Math.PI / 2;
+            tableRim.position.y = 1.41;
+            tableGroup.add(tableRim);
+
+            const tableLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 1.3, 24), woodMat);
+            tableLeg.position.y = 0.65;
+            tableLeg.castShadow = true;
+            tableGroup.add(tableLeg);
+
+            const tableBase = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.8, 0.1, 32), goldMat);
+            tableBase.position.y = 0.05;
+            tableBase.receiveShadow = true;
+            tableGroup.add(tableBase);
+
+            // Helper to build a realistic Starter Salad Bowl
+            function createStarterSalad(x, z) {
+                const salad = new THREE.Group();
+                salad.position.set(x, 1.46, z);
+
+                // Ceramic bowl
+                const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.16, 0.09, 24), creamMat);
+                bowl.castShadow = true;
+                bowl.receiveShadow = true;
+                salad.add(bowl);
+
+                // Mixed green leaves
+                const leafColors = [0x3b7a2a, 0x4f9d3a, 0x6ab04c, 0x2f6620];
+                for (let i = 0; i < 11; i++) {
+                    const angle = (i / 11) * Math.PI * 2 + (i * 0.2);
+                    const r = (i % 3) * 0.05 + 0.02;
+                    const leaf = new THREE.Mesh(
+                        new THREE.DodecahedronGeometry(0.068, 0),
+                        new THREE.MeshStandardMaterial({ color: leafColors[i % leafColors.length], roughness: 0.72 })
+                    );
+                    leaf.scale.set(1.25, 0.45, 0.9);
+                    leaf.position.set(Math.cos(angle) * r, 0.055 + (i % 2) * 0.015, Math.sin(angle) * r);
+                    leaf.rotation.set(Math.sin(i) * 0.4, angle, Math.cos(i) * 0.3);
+                    leaf.castShadow = true;
+                    salad.add(leaf);
+                }
+
+                // Cherry tomatoes
+                const tomatoMat = new THREE.MeshStandardMaterial({ color: 0xd63031, roughness: 0.28 });
+                [[-0.08, 0.06], [0.09, -0.04], [0.01, 0.11]].forEach(([tx, tz]) => {
+                    const tom = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), tomatoMat);
+                    tom.position.set(tx, 0.09, tz);
+                    tom.castShadow = true;
+                    salad.add(tom);
+                });
+
+                // Golden croutons
+                const croutonMat = new THREE.MeshStandardMaterial({ color: 0xd4a359, roughness: 0.85 });
+                [[-0.04, -0.07], [0.06, 0.05]].forEach(([cx, cz]) => {
+                    const cr = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.03, 0.04), croutonMat);
+                    cr.position.set(cx, 0.085, cz);
+                    cr.rotation.y = cx * 8;
+                    salad.add(cr);
+                });
+
+                return salad;
+            }
+
+            // Two Place Settings: Plates, Starter Salads, Cutlery & Wine Glasses
+            [-0.78, 0.78].forEach((x) => {
+                const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.27, 0.035, 32), creamMat);
+                plate.position.set(x, 1.43, 0);
+                plate.castShadow = true;
+                plate.receiveShadow = true;
+                tableGroup.add(plate);
+
+                // Starter Salad Bowl on plate
+                tableGroup.add(createStarterSalad(x, 0));
+
+                // Gold Fork & Knife
+                const fork = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.01, 0.28), goldMat);
+                fork.position.set(x, 1.43, 0.36);
+                tableGroup.add(fork);
+
+                const knife = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.01, 0.3), goldMat);
+                knife.position.set(x, 1.43, -0.36);
+                tableGroup.add(knife);
+
+                // Wine Glass
+                const glassStem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.18, 12), glassMat);
+                glassStem.position.set(x * 0.78, 1.52, -0.38);
+                tableGroup.add(glassStem);
+                const glassBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.045, 0.16, 16), glassMat);
+                glassBowl.position.set(x * 0.78, 1.66, -0.38);
+                tableGroup.add(glassBowl);
+                const wine = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.062, 0.04, 0.075, 16),
+                    new THREE.MeshStandardMaterial({ color: 0x5b0f1e, roughness: 0.15, metalness: 0.1 })
+                );
+                wine.position.set(x * 0.78, 1.63, -0.38);
+                tableGroup.add(wine);
+            });
+
+            const candleHolder = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.05, 24), goldMat);
+            candleHolder.position.y = 1.44;
+            tableGroup.add(candleHolder);
+
+            const candleBody = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.28, 20), creamMat);
+            candleBody.position.y = 1.6;
+            candleBody.castShadow = true;
+            tableGroup.add(candleBody);
+
+            const flame = new THREE.Mesh(
+                new THREE.SphereGeometry(0.06, 12, 12),
+                new THREE.MeshBasicMaterial({ color: 0xffd166 })
+            );
+            flame.scale.set(0.75, 1.45, 0.75);
+            flame.position.y = 1.81;
+            tableGroup.add(flame);
+
+            // Restaurant name in gold on the table top
+            const nameCanvas = document.createElement('canvas');
+            nameCanvas.width = 512;
+            nameCanvas.height = 176;
+            const nameTexture = new THREE.CanvasTexture(nameCanvas);
+            nameTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+            const drawName = () => {
+                const ctx = nameCanvas.getContext('2d');
+                ctx.fillStyle = '#f7f5ef';
+                ctx.fillRect(0, 0, 512, 176);
+                ctx.strokeStyle = '#111111';
+                ctx.lineWidth = 10;
+                ctx.strokeRect(12, 12, 488, 152);
+                ctx.fillStyle = '#111111';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = '700 88px Arial, sans-serif';
+                ctx.fillText('AURA', 256, 72);
+                ctx.font = '700 32px Arial, sans-serif';
+                ctx.fillText('RODNEY STREET L1', 256, 134);
+                nameTexture.needsUpdate = true;
+            };
+            drawName();
+            const faceMat = new THREE.MeshBasicMaterial({ map: nameTexture, toneMapped: false, color: 0xdddddd });
+            const edgeMat = new THREE.MeshStandardMaterial({ color: 0x222222 });
+            // box faces: the last two are front and back
+            const nameSign = new THREE.Mesh(
+                new THREE.BoxGeometry(0.96, 0.33, 0.04),
+                [edgeMat, edgeMat, edgeMat, edgeMat, faceMat, faceMat]
+            );
+            nameSign.position.set(0, 1.61, 0.95);
+            nameSign.castShadow = true;
+            [-0.36, 0.36].forEach(px => {
+                const post = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.06, 10), goldMat);
+                post.position.set(px, 1.43, 0.95);
+                tableGroup.add(post);
+            });
+            tableGroup.add(nameSign);
+
+            roomGroup.add(tableGroup);
+
+            // Helper to build a cute cartoon dining chair
+            function createChair(x, z, rotY) {
+                const chair = new THREE.Group();
+                chair.position.set(x, 0, z);
+                chair.rotation.y = rotY;
+
+                const seat = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.14, 0.82), cushionMat);
+                seat.position.y = 0.72;
+                chair.add(seat);
+
+                const back = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.85, 0.12), woodMat);
+                back.position.set(0, 1.18, -0.35);
+                chair.add(back);
+
+                const legGeo = new THREE.CylinderGeometry(0.05, 0.04, 0.7, 10);
+                [[-0.32, -0.32], [0.32, -0.32], [-0.32, 0.32], [0.32, 0.32]].forEach(([lx, lz]) => {
+                    const leg = new THREE.Mesh(legGeo, woodMat);
+                    leg.position.set(lx, 0.35, lz);
+                    chair.add(leg);
+                });
+                return chair;
+            }
+
+            // Left chair (for our cartoon guest) & Right chair
+            roomGroup.add(createChair(-2.1, 0, Math.PI / 2));
+            roomGroup.add(createChair(2.1, 0, -Math.PI / 2));
+
+            // Cute Cartoon Guest Character
+            const guest = new THREE.Group();
+            const skinMat = new THREE.MeshStandardMaterial({ color: 0xffd2b3, roughness: 0.6 });
+            const coatMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.6 });
+            const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+            const hairMat = new THREE.MeshStandardMaterial({ color: 0x3e2723, roughness: 0.8 });
+
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.68, 16), coatMat);
+            torso.position.y = 1.12;
+            guest.add(torso);
+
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 20, 20), skinMat);
+            head.position.y = 1.72;
+            guest.add(head);
+
+            const hair = new THREE.Mesh(new THREE.SphereGeometry(0.29, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), hairMat);
+            hair.position.y = 1.76;
+            guest.add(hair);
+
+            // Cute eyes
+            const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111111 });
+            [-0.09, 0.09].forEach(ex => {
+                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 10), eyeMat);
+                eye.position.set(ex, 1.72, 0.25);
+                guest.add(eye);
+            });
+
+            // Arms
+            const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.52, 12), coatMat);
+            leftArm.position.set(-0.32, 1.18, 0);
+            guest.add(leftArm);
+
+            const rightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.52, 12), coatMat);
+            rightArm.position.set(0.32, 1.18, 0);
+            guest.add(rightArm);
+
+            // Legs (pivot from hip)
+            const leftLegPivot = new THREE.Group();
+            leftLegPivot.position.set(-0.12, 0.82, 0);
+            const leftLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.62, 12), pantsMat);
+            leftLeg.position.y = -0.31;
+            leftLegPivot.add(leftLeg);
+            guest.add(leftLegPivot);
+
+            const rightLegPivot = new THREE.Group();
+            rightLegPivot.position.set(0.12, 0.82, 0);
+            const rightLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.62, 12), pantsMat);
+            rightLeg.position.y = -0.31;
+            rightLegPivot.add(rightLeg);
+            guest.add(rightLegPivot);
+
+            roomGroup.add(guest);
+
+            // Animation State: walk -> sit -> idle wave
+            let animState = 'walk'; // 'walk' | 'sit' | 'seated' | 'stand'
+            let animProgress = 0;
+
+            triggerSitDown = () => {
+                animState = 'walk';
+                animProgress = 0;
+                guest.position.set(-4.3, 0, 1.1);
+                guest.rotation.y = Math.PI / 2;
+                leftLegPivot.rotation.x = 0;
+                rightLegPivot.rotation.x = 0;
+                rightArm.rotation.z = 0;
+                const btn = document.getElementById('stand-sit-btn');
+                if (btn) { btn.dataset.i18n = 'standUp'; btn.textContent = i18n[currentLang].standUp; }
+            };
+
+            toggleGuestPosture = () => {
+                const btn = document.getElementById('stand-sit-btn');
+                if (animState === 'seated' || animState === 'sit') {
+                    animState = 'stand';
+                    animProgress = 0;
+                    if (btn) { btn.dataset.i18n = 'sitDown'; btn.textContent = i18n[currentLang].sitDown; }
+                } else {
+                    triggerSitDown();
+                }
+            };
+
+            triggerSitDown();
+
+            // Drag to rotate 3D dining scene
+            let isDragging = false;
+            let prevX = 0;
+            canvas.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                roomGroup.rotation.y += (e.clientX - prevX) * 0.008;
+                prevX = e.clientX;
+            });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) { isDragging = true; prevX = e.touches[0].clientX; }
+            }, { passive: true });
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                roomGroup.rotation.y += (e.touches[0].clientX - prevX) * 0.01;
+                prevX = e.touches[0].clientX;
+            }, { passive: true });
+            canvas.addEventListener('touchend', () => { isDragging = false; });
+
+            const clock = new THREE.Clock();
+            function animateDining() {
+                requestAnimationFrame(animateDining);
+                const dt = Math.min(clock.getDelta(), 0.05);
+                const t = clock.getElapsedTime();
+
+                // Resize canvas cleanly if container changes (e.g. tab switch)
+                const w = canvas.clientWidth;
+                const h = canvas.clientHeight;
+                if (w > 0 && h > 0 && (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio()))) {
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(w, h, false);
+                }
+
+                // Candle flicker
+                flame.scale.y = 1.3 + Math.sin(t * 9) * 0.18;
+                candleLight.intensity = 1.6 + Math.sin(t * 11) * 0.25;
+
+                // Cartoon character animation
+                if (animState === 'walk') {
+                    animProgress = Math.min(animProgress + dt * 0.55, 1);
+                    guest.position.x = THREE.MathUtils.lerp(-4.3, -2.02, animProgress);
+                    guest.position.z = THREE.MathUtils.lerp(1.1, 0, animProgress);
+                    guest.position.y = Math.abs(Math.sin(t * 9)) * 0.12;
+                    leftLegPivot.rotation.x = Math.sin(t * 9) * 0.5;
+                    rightLegPivot.rotation.x = -Math.sin(t * 9) * 0.5;
+                    leftArm.rotation.x = -Math.sin(t * 9) * 0.4;
+                    rightArm.rotation.x = Math.sin(t * 9) * 0.4;
+                    if (animProgress >= 1) {
+                        animState = 'sit';
+                        animProgress = 0;
+                    }
+                } else if (animState === 'sit') {
+                    animProgress = Math.min(animProgress + dt * 1.6, 1);
+                    const ease = 1 - Math.pow(1 - animProgress, 3);
+                    guest.position.y = THREE.MathUtils.lerp(0, -0.02, ease);
+                    leftLegPivot.rotation.x = THREE.MathUtils.lerp(0, -Math.PI / 2, ease);
+                    rightLegPivot.rotation.x = THREE.MathUtils.lerp(0, -Math.PI / 2, ease);
+                    leftArm.rotation.x = THREE.MathUtils.lerp(0, -0.65, ease);
+                    rightArm.rotation.x = THREE.MathUtils.lerp(0, -0.65, ease);
+                    if (animProgress >= 1) animState = 'seated';
+                } else if (animState === 'seated') {
+                    guest.position.y = -0.02 + Math.sin(t * 2.5) * 0.02;
+                    rightArm.rotation.z = -0.3 + Math.sin(t * 5) * 0.28; // Happy wave
+                    rightArm.rotation.x = -0.8;
+                } else if (animState === 'stand') {
+                    animProgress = Math.min(animProgress + dt * 1.6, 1);
+                    const ease = 1 - Math.pow(1 - animProgress, 3);
+                    leftLegPivot.rotation.x = THREE.MathUtils.lerp(-Math.PI / 2, 0, ease);
+                    rightLegPivot.rotation.x = THREE.MathUtils.lerp(-Math.PI / 2, 0, ease);
+                    rightArm.rotation.z = THREE.MathUtils.lerp(rightArm.rotation.z, 0, ease);
+                    rightArm.rotation.x = THREE.MathUtils.lerp(-0.8, 0, ease);
+                    leftArm.rotation.x = THREE.MathUtils.lerp(-0.65, 0, ease);
+                    guest.position.x = THREE.MathUtils.lerp(-2.02, -3.1, ease);
+                }
+
+                renderer.render(scene, camera);
+            }
+            animateDining();
+        }
+        window.addEventListener('load', initDining3D);
+
+        // 3D Tilt Interaction for Cards
+        function attachTiltEffects() {
+            const cards = document.querySelectorAll('.tilt-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -8;
+                    const rotateY = ((x - centerX) / centerX) * 8;
+                    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+        }
+        attachTiltEffects();
+
+        // Three.js 3D Hero Scene (Floating Golden Ring & Ambient Particles)
+        window.addEventListener('load', () => {
+            const canvas = document.getElementById('hero-3d-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 8;
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            const pointLight = new THREE.PointLight(0xd4af37, 2.5, 25);
+            pointLight.position.set(5, 5, 5);
+            scene.add(pointLight);
+            const rimLight = new THREE.PointLight(0xffffff, 1, 20);
+            rimLight.position.set(-5, -3, 3);
+            scene.add(rimLight);
+
+            // Central 3D Golden Sculptural Group
+            const group = new THREE.Group();
+            const goldMaterial = new THREE.MeshStandardMaterial({
+                color: 0xc5a059,
+                metalness: 0.9,
+                roughness: 0.25,
+                wireframe: false
+            });
+            const wireMaterial = new THREE.MeshBasicMaterial({
+                color: 0xd4af37,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.18
+            });
+
+            // Outer sculpted ring
+            const torus = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.04, 16, 100), goldMaterial);
+            torus.rotation.x = Math.PI / 3;
+            group.add(torus);
+
+            // Inner tilted ring
+            const torus2 = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.025, 16, 100), goldMaterial);
+            torus2.rotation.y = Math.PI / 4;
+            group.add(torus2);
+
+            // Subtle geometric core
+            const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1, 1), wireMaterial);
+            group.add(core);
+            scene.add(group);
+
+            // Ambient Floating Gold Particles
+            const particlesCount = 260;
+            const posArray = new Float32Array(particlesCount * 3);
+            for (let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 16;
+            }
+            const particlesGeo = new THREE.BufferGeometry();
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMat = new THREE.PointsMaterial({
+                size: 0.045,
+                color: 0xd4af37,
+                transparent: true,
+                opacity: 0.65
+            });
+            const particles = new THREE.Points(particlesGeo, particlesMat);
+            scene.add(particles);
+
+            // Mouse Parallax Tracking
+            let mouseX = 0, mouseY = 0;
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+                mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            });
+
+            // Responsive Resize Handler
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Animation Loop
+            let clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const t = clock.getElapsedTime();
+
+                // Game-like dynamic orbiting & floating motion
+                torus.rotation.z = t * 0.45;
+                torus2.rotation.x = t * 0.55;
+                core.rotation.y = -t * 0.8;
+                core.scale.setScalar(1 + Math.sin(t * 2.5) * 0.06);
+
+                group.rotation.y += 0.005;
+                group.rotation.x += 0.002;
+                particles.rotation.y -= 0.0018;
+                particles.position.y = Math.sin(t * 1.2) * 0.25;
+
+                // Smooth parallax follow
+                group.position.x += (mouseX * 0.65 - group.position.x) * 0.05;
+                group.position.y += (-mouseY * 0.45 + Math.sin(t * 1.8) * 0.2 - group.position.y) * 0.05;
+
+                renderer.render(scene, camera);
+            }
+            animate();
+        });
+    </script>
+    <script>
+    // Button tap recording. Add your Google Analytics ID (G-XXXXXXX) to count ALL visitors.
+    (() => {
+        const GA_ID = 'G-ZRGZREWC7M';
+        const KEY = 'aura-taps';
+        const CONSENT = 'aura-consent';
+        const startAnalytics = () => {
+            const tag = document.createElement('script');
+            tag.async = true;
+            tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+            document.head.appendChild(tag);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', GA_ID);
+
+            // Google Tag Manager
+            dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+            const gtm = document.createElement('script');
+            gtm.async = true;
+            gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K9RP6NFR';
+            document.head.appendChild(gtm);
+        };
+        let choice = null;
+        try { choice = localStorage.getItem(CONSENT); } catch {}
+        if (choice === 'yes') startAnalytics();
+        else if (choice !== 'no') {
+            const banner = document.createElement('div');
+            banner.style.cssText = 'position:fixed;left:12px;right:12px;bottom:96px;z-index:90;max-width:480px;margin:auto;padding:16px;border-radius:16px;background:#1c1917;color:#fff;border:1px solid #c5a059;font-size:14px';
+            banner.textContent = 'We use Google Analytics and Tag Manager cookies to see how our site is used. Do you accept?';
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex;gap:10px;margin-top:12px';
+            [['Accept', 'yes'], ['Reject', 'no']].forEach(([label, value]) => {
+                const btn = document.createElement('button');
+                btn.textContent = label;
+                btn.style.cssText = 'flex:1;padding:10px;border-radius:10px;background:#c5a059;color:#12100e;font-weight:600';
+                btn.onclick = () => {
+                    try { localStorage.setItem(CONSENT, value); } catch {}
+                    banner.remove();
+                    if (value === 'yes') startAnalytics();
+                };
+                row.appendChild(btn);
+            });
+            banner.appendChild(row);
+            document.body.appendChild(banner);
+        }
+        const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+
+        document.addEventListener('click', e => {
+            const el = e.target.closest('button, a, [role="button"]');
+            if (!el || el.closest('#tap-stats')) return;
+            const name = (el.getAttribute('aria-label') || el.dataset.name || el.dataset.i18n || el.dataset.cat
+                || el.querySelector('[data-i18n]')?.dataset.i18n || el.textContent.trim() || el.id || 'unnamed').slice(0, 40);
+            const taps = read();
+            taps[name] = (taps[name] || 0) + 1;
+            try { localStorage.setItem(KEY, JSON.stringify(taps)); } catch {}
+            if (window.gtag) gtag('event', 'button_tap', { button_name: name });
+        }, true);
+
+        // Open the page with #stats on the end of the address to see this device's taps
+        const showStats = () => {
+            document.getElementById('tap-stats')?.remove();
+            if (location.hash !== '#stats') return;
+            const box = document.createElement('div');
+            box.id = 'tap-stats';
+            box.style.cssText = 'position:fixed;inset:0;z-index:100;overflow:auto;background:#12100e;color:#fff;padding:24px';
+            const line = (text, tag = 'p') => { const el = document.createElement(tag); el.textContent = text; el.style.margin = '8px 0'; box.appendChild(el); return el; };
+            const rows = Object.entries(read()).sort((a, b) => b[1] - a[1]);
+            line('Button taps on this device only', 'h2');
+            line('Total: ' + rows.reduce((sum, r) => sum + r[1], 0));
+            rows.forEach(r => line(r[0] + ': ' + r[1]));
+            line('Close', 'button').onclick = () => { location.hash = ''; };
+            document.body.appendChild(box);
+        };
+        window.addEventListener('hashchange', showStats);
+        showStats();
+    })();
+    </script>
+    <script>
+    // Visit counter in the top bar (shows once the site is online)
+    if (location.protocol.startsWith('http') && location.hostname.includes('.')) {
+        const badge = document.getElementById('visit-count');
+        badge.onload = () => { badge.classList.remove('hidden'); document.getElementById('visit-wait').remove(); };
+        badge.src = 'https://hits.sh/' + location.host + '.svg?view=today-total&label=visits&color=c5a059';
+    }
+    </script>
+</body>
+</html>
